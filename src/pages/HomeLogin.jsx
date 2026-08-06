@@ -52,8 +52,6 @@ export default function HomeLogin() {
 
         const data = await res.json();
 
-        console.log(data)
-
         navigate('/portal/dashboard', { state: { email, password } });
     };
 

@@ -21,10 +21,10 @@ export default function Dashboard() {
         );
     }
 
-    function handleLogout() {
-        const res = fetch(`${import.meta.env.VITE_BASE_URL}/api/auth/logout`, { method: "GET", credentials: "include" });
+    async function handleLogout() {
+        const res = await fetch(`${import.meta.env.VITE_BASE_URL}/api/auth/logout`, { method: "POST", credentials: "include" });
         if (!res.ok) return
-        navigate("./", { replace: true })
+        navigate("/", { replace: true })
     }
 
     return (
