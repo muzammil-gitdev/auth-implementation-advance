@@ -18,6 +18,5 @@ export async function apiFetch(endpoint, options = {}) {
     return fetch(`${baseUrl}${endpoint}`, {
         ...options,
         headers,
-        credentials: "include"
     })
 }

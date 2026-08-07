@@ -7,7 +7,7 @@ const baseUrl = import.meta.env.VITE_BASE_URL;
 
 export function AuthProvider({ children }) {
     const [accessToken, setAccessToken] = useState(null);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
 
     function setAccessTokenState(token) {
         setAccessToken(token);
@@ -15,16 +15,17 @@ export function AuthProvider({ children }) {
     }
 
     useEffect(() => {
+
         async function restoreSession() {
             try {
-                const res = fetch(`${baseUrl}/api/auth/refresh-token`, { method: "GET", credentials: "include" })
-
+                setIsLoading(true)
+                const res = await fetch(`${baseUrl}/api/auth/refresh-token`, { method: "GET", credentials: "include" })
                 if (!res.ok) throw new Error("Token not found")
                 const data = await res.json();
-                setAccessTokenState(data.accessToken)
+                // setAccessTokenState(data.accessToken)
                 // if (!res.success) throw new Error("Token not found")
             } catch (err) {
-
+                console.log(err)
             }
             finally {
                 setIsLoading(false)

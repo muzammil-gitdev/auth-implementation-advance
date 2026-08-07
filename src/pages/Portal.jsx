@@ -1,15 +1,15 @@
 import { Route, Routes } from "react-router";
 import Dashboard from "./dashboard";
-import { AuthProvider } from "../context/AuthContext";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 function Portal() {
 
     return (
-        <AuthProvider>
-            <Routes>
+        <Routes>
+            <Route element={<ProtectedRoute />}>
                 <Route path="/dashboard" element={<Dashboard />} />
-            </Routes>
-        </AuthProvider>
+            </Route>
+        </Routes>
     )
 }
 

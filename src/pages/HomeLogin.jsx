@@ -1,13 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router';
 import { apiFetch } from '../api/apiClient';
+import { useAuth } from '../context/AuthContext';
 
 export default function HomeLogin() {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [email, setEmail] = useState('test@test.com');
+    const [password, setPassword] = useState('test');
     const [error, setError] = useState(null);
     const [isExiting, setIsExiting] = useState(false);
     const navigate = useNavigate();
+    const { setAccessTokenState } = useAuth();
 
     useEffect(() => {
         if (!error) return;
@@ -51,8 +53,8 @@ export default function HomeLogin() {
         }
 
         const data = await res.json();
-
-        navigate('/portal/dashboard', { state: { email, password } });
+        setAccessTokenState(data.accessToken);
+        navigate('/portal/dashboard');
     };
 
     return (

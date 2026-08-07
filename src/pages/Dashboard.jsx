@@ -1,9 +1,26 @@
-import { replace, useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
+import { useAuth } from "../context/AuthContext"
+import { useEffect, useState } from 'react';
+import { apiFetch } from '../api/apiClient';
 
 export default function Dashboard() {
-    const location = useLocation();
+    const [email, setEmail] = useState("");
+    const password = "dummypass";
+    useEffect(() => {
+        async function getMe() {
+            try {
+                const res = await apiFetch("/api/auth/me", { method: "GET" });
+                if (!res.ok) throw new Error("Something went wrong")
+                const data = await res.json();
+                setEmail(data.email)
+
+            } catch (error) {
+                console.log(error)
+            }
+        }
+        getMe();
+    }, [])
     const navigate = useNavigate();
-    const { email, password } = location.state || {};
 
     if (!email) {
         return (
