@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
                 const res = await fetch(`${baseUrl}/api/auth/refresh-token`, { method: "GET", credentials: "include" })
                 if (!res.ok) throw new Error("Token not found")
                 const data = await res.json();
-                // setAccessTokenState(data.accessToken)
+                setAccessTokenState(data.accessToken)
                 // if (!res.success) throw new Error("Token not found")
             } catch (err) {
                 console.log(err)
