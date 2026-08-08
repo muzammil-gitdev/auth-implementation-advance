@@ -2,13 +2,16 @@ import { useLocation, useNavigate } from 'react-router';
 import { useAuth } from "../context/AuthContext"
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../api/apiClient';
+import Spinner from '../components/Spinner';
 
 export default function Dashboard() {
     const [email, setEmail] = useState("");
+    const [loading, setLoading] = useState(true);
     const password = "dummypass";
     useEffect(() => {
         async function getMe() {
             try {
+                setLoading(true);
                 const res = await apiFetch("/api/auth/me", { method: "GET" });
                 if (!res.ok) throw new Error("Something went wrong")
                 const data = await res.json();
@@ -17,11 +20,34 @@ export default function Dashboard() {
             } catch (error) {
                 console.log(error)
             }
+            finally {
+                setLoading(false)
+            }
         }
         getMe();
     }, [])
     const navigate = useNavigate();
 
+    // THIS IS TEMPORARY TESING FUNCTION DELETE AS SOON AS POSSIBLE ====.///////////////
+
+    async function handleBtn() {
+        try {
+            setLoading(true);
+            const res = await apiFetch("/api/auth/me", { method: "GET" });
+            const data = await res.json();
+
+            // if (!res.ok) throw new Error("Something went wrong")
+            setEmail(data.email)
+
+        } catch (error) {
+            console.log(error)
+        }
+        finally {
+            setLoading(false)
+        }
+    }
+
+    if (loading) return <Spinner message="Loading dashboard..." />
     if (!email) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
@@ -43,6 +69,8 @@ export default function Dashboard() {
         if (!res.ok) return
         navigate("/", { replace: true })
     }
+
+
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
@@ -105,6 +133,11 @@ export default function Dashboard() {
                                 <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Password</p>
                                 <p className="text-white font-medium truncate">{password}</p>
                             </div>
+                        </div>
+                        <div>
+                            <button onClick={handleBtn} className='bg-red-500 text-white mx-10 my-10 px-4 py-2 cursor-pointer hover:shadow-xl hover:scale-110 rounded-lg hover:rounded-2xl'>
+                                Hello
+                            </button>
                         </div>
                     </div>
                 </div>
